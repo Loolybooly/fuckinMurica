@@ -56,8 +56,17 @@ function setupNavigation() {
 
     navButtons.forEach(button => {
         button.addEventListener('click', function() {
-            const sectionId = this.textContent.toLowerCase().replace(' ', '-');
-            showSection(sectionId);
+            const sectionMappings = {
+                'FREEDOM': 'freedom',
+                'BURGERS': 'burgers',
+                'GUNS': 'guns',
+                'CAPITALISM': 'capitalism',
+                'NY PIZZA': 'pizza'
+            };
+            const sectionId = sectionMappings[this.textContent.trim()];
+            if (sectionId) {
+                showSection(sectionId);
+            }
         });
     });
 }
@@ -86,29 +95,7 @@ function setupFreedomButton() {
     }
 }
 
-function increaseFreedom() {
-    freedomLevel += Math.floor(Math.random() * 50) + 10;
 
-    if (freedomLevel > 9000) {
-        freedomLevel = "OVER 9000!";
-    }
-
-    if (Math.random() > 0.7) {
-        eagleCount = eagleCount === "INFINITE" ? "DOUBLE INFINITE" : "INFINITE";
-    }
-
-    const burgerLevels = ["OFF THE CHARTS", "THROUGH THE ROOF", "TO THE MOON", "BEYOND THE STARS"];
-    const currentIndex = burgerLevels.indexOf(burgerConsumption);
-    if (currentIndex < burgerLevels.length - 1) {
-        burgerConsumption = burgerLevels[currentIndex + 1];
-    }
-
-    updateFreedomStats();
-
-    celebrateFreedom();
-
-    console.log("🇺🇸 FREEDOM LEVEL INCREASED! 🇺🇸");
-}
 
 function updateFreedomStats() {
     const freedomLevelEl = document.getElementById('freedom-level');
