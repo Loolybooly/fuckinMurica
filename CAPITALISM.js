@@ -22,26 +22,24 @@ document.addEventListener('DOMContentLoaded', function() {
     initializeFreedom();
     playFreedomAnthem();
 
-    setTimeout(() => {
-        for (let i = 0; i < 10; i++) {
-            setTimeout(() => playEagleScreech(), i * 50);
+    // Only play audio after user interaction to avoid browser blocking
+    let audioEnabled = false;
+    const enableAudio = () => {
+        if (!audioEnabled) {
+            audioEnabled = true;
+            console.log("🇺🇸 AUDIO FREEDOM UNLOCKED! 🇺🇸");
+            // Play a short welcome burst
+            setTimeout(() => {
+                playEagleScreech();
+                setTimeout(() => playGunshot(), 200);
+            }, 500);
         }
+    };
 
-        setTimeout(() => {
-            for (let i = 0; i < 10; i++) {
-                setTimeout(() => playGunshot(), i * 30);
-            }
-        }, 200);
-
-        setTimeout(() => {
-            for (let i = 0; i < 10; i++) {
-                setTimeout(() => playEagleScreech(), i * 100);
-                setTimeout(() => playGunshot(), i * 100 + 50);
-            }
-        }, 800);
-
-
-    }, 1000);
+    // Enable audio on any user interaction
+    document.addEventListener('click', enableAudio);
+    document.addEventListener('keydown', enableAudio);
+    document.addEventListener('touchstart', enableAudio);
 });
 
 function initializeFreedom() {
