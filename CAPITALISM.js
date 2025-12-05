@@ -9,26 +9,19 @@ let audioContext = null;
 function initAudio() {
     try {
         audioContext = new (window.AudioContext || window.webkitAudioContext)();
-        console.log("🇺🇸 AUDIO FREEDOM INITIALIZED 🇺🇸");
     } catch (e) {
-        console.log("Audio not supported - continuing with silent patriotism");
     }
 }
 
 document.addEventListener('DOMContentLoaded', function() {
-    console.log("🇺🇸 WELCOME TO 'MURICA! 🇺🇸");
-    console.log("Initializing freedom protocols...");
     initAudio();
     initializeFreedom();
     playFreedomAnthem();
 
-    // Only play audio after user interaction to avoid browser blocking
     let audioEnabled = false;
     const enableAudio = () => {
         if (!audioEnabled) {
             audioEnabled = true;
-            console.log("🇺🇸 AUDIO FREEDOM UNLOCKED! 🇺🇸");
-            // Play a short welcome burst
             setTimeout(() => {
                 playEagleScreech();
                 setTimeout(() => playGunshot(), 200);
@@ -36,7 +29,6 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     };
 
-    // Enable audio on any user interaction
     document.addEventListener('click', enableAudio);
     document.addEventListener('keydown', enableAudio);
     document.addEventListener('touchstart', enableAudio);
@@ -113,8 +105,6 @@ function celebrateFreedom() {
     setTimeout(() => {
         document.body.style.animation = '';
     }, 500);
-
-    console.log("🎉 FREEDOM CELEBRATION! 🎉");
 }
 
 function createFreedomConfetti() {
@@ -155,27 +145,10 @@ confettiStyle.textContent = `
 document.head.appendChild(confettiStyle);
 
 function playSectionSound(sectionId) {
-    const sounds = {
-        'freedom': "🎵 LAND OF THE FREE 🎵",
-        'burgers': "🍔 BURGER NOM NOM 🍔",
-        'guns': "🔫 FREEDOM STICKS 🔫",
-        'capitalism': "💰 CHA-CHING! 💰",
-        'pizza': "🍕 NEW YORK STYLE 🍕"
-    };
-
-    console.log(sounds[sectionId] || "🎵 'MURICAN THEME 🎵");
 }
 
 function startFreedomAnimations() {
     setInterval(() => {
-        const quotes = [
-            "🇺🇸 FREEDOM ISN'T FREE 🇺🇸",
-            "🦅 EAGLES ARE WATCHING 🦅",
-            "🍔 BURGERS MAKE YOU FREE 🍔",
-            "🔫 SECOND AMENDMENT 🔫",
-            "💰 CAPITALISM WORKS 💰"
-        ];
-        console.log(quotes[Math.floor(Math.random() * quotes.length)]);
     }, 10000);
 
     setInterval(updateStockTicker, 3000);
@@ -195,19 +168,12 @@ function updateStockTicker() {
 }
 
 function playFreedomAnthem() {
-    console.log(`
-    🎵 OH SAY CAN YOU SEE... 🎵
-    🎵 BY THE DAWN'S EARLY LIGHT... 🎵
-    🎵 WHAT SO PROUDLY WE HAILED... 🎵
-    🎵 AT THE TWILIGHT'S LAST GLEAMING... 🎵
-    `);
 }
 
 document.addEventListener('keydown', function(event) {
     if (event.key.toLowerCase() === 'f' && event.ctrlKey) {
         event.preventDefault();
         increaseFreedom();
-        console.log("🇺🇸 FREEDOM SHORTCUT ACTIVATED! 🇺🇸");
     }
 
     const sectionKeys = {
@@ -224,9 +190,6 @@ document.addEventListener('keydown', function(event) {
 });
 
 document.addEventListener('mouseover', function(event) {
-    if (event.target.classList.contains('nav-btn')) {
-        console.log("🇺🇸 NAVIGATING FREEDOM 🇺🇸");
-    }
 });
 
 setInterval(() => {
@@ -243,38 +206,32 @@ setInterval(() => {
 
 function playEagleScreech() {
     try {
-        for (let i = 0; i < 3; i++) {
-            const audio = new Audio('fuckinMuricanEagle.mp3');
-            audio.volume = 1.0;
-            audio.currentTime = 0;
-            audio.play().catch(e => {
-                console.log("🦅 EAGLE BLOCKED BY BROWSER - CLICK ANYWHERE FOR FREEDOM! 🦅");
-                if (audioContext) {
-                    const oscillator = audioContext.createOscillator();
-                    const gainNode = audioContext.createGain();
-                    oscillator.connect(gainNode);
-                    gainNode.connect(audioContext.destination);
-                    oscillator.frequency.setValueAtTime(1000, audioContext.currentTime);
-                    gainNode.gain.setValueAtTime(0.2, audioContext.currentTime);
-                    gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
-                    oscillator.start();
-                    oscillator.stop(audioContext.currentTime + 0.3);
-                }
-            });
-        }
-        console.log("🦅🦅🦅 REAL MURICAN EAGLE SCREECH OVERLOAD! 🦅🦅🦅");
+        const audio = new Audio('fuckinMuricanEagle.mp3');
+        audio.volume = 0.15;
+        audio.currentTime = 0;
+        audio.play().catch(e => {
+            if (audioContext) {
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                oscillator.frequency.setValueAtTime(1000, audioContext.currentTime);
+                gainNode.gain.setValueAtTime(0.05, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+                oscillator.start();
+                oscillator.stop(audioContext.currentTime + 0.3);
+            }
+        });
     } catch (e) {
-        console.log("🦅 EAGLE SCREECH (fallback mode) 🦅");
     }
 }
 
 function playGunshot() {
     try {
         const audio = new Audio('fuckinMuricanGuns.mp3');
-        audio.volume = 0.5;
+        audio.volume = 0.15;
         audio.currentTime = 0;
         audio.play().catch(e => {
-            console.log("🔫 GUNS BLOCKED BY BROWSER - CLICK ANYWHERE FOR FREEDOM! 🔫");
             if (audioContext) {
                 const bufferSize = audioContext.sampleRate * 0.1;
                 const buffer = audioContext.createBuffer(1, bufferSize, audioContext.sampleRate);
@@ -287,14 +244,12 @@ function playGunshot() {
                 source.buffer = buffer;
                 source.connect(gainNode);
                 gainNode.connect(audioContext.destination);
-                gainNode.gain.setValueAtTime(0.6, audioContext.currentTime);
+                gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
                 gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
                 source.start();
             }
         });
-        console.log("🔫 REAL MURICAN GUNSHOT! 🔫");
     } catch (e) {
-        console.log("🔫 GUNSHOT (fallback mode) 🔫");
     }
 }
 
@@ -322,10 +277,7 @@ function playFreedomSound() {
                 oscillator.stop(audioContext.currentTime + 0.5);
             }, index * 100);
         });
-
-        console.log("🇺🇸 FREEDOM! 🇺🇸");
     } catch (e) {
-        console.log("🇺🇸 FREEDOM! (imaginary) 🇺🇸");
     }
 }
 
@@ -350,12 +302,8 @@ function increaseFreedom() {
 
     celebrateFreedom();
 
-    for (let i = 0; i < 5; i++) {
-        setTimeout(() => playEagleScreech(), i * 100);
-        setTimeout(() => playGunshot(), i * 100 + 50);
-    }
-
-    console.log("🇺🇸 FREEDOM LEVEL INCREASED! 🇺🇸");
+    setTimeout(() => playEagleScreech(), 200);
+    setTimeout(() => playGunshot(), 400);
 }
 
 window.increaseFreedom = increaseFreedom;
@@ -363,9 +311,3 @@ window.showSection = showSection;
 window.playEagleScreech = playEagleScreech;
 window.playGunshot = playGunshot;
 window.playFreedomSound = playFreedomSound;
-
-console.log("🇺🇸 'MURICA INITIALIZED - FREEDOM LEVEL: MAXIMUM 🇺🇸");
-console.log("Navigate with number keys 1-5 or use Ctrl+F for more freedom!");
-console.log("🎵 MARIO SFX REMOVED - PURE EAGLE AND GUN CHAOS! 🎵");
-console.log("🔊 EAGLE SCREECHES NOW AT 750% VOLUME WITH 3x AUDIO INSTANCES! 🔊");
-console.log("🚨 WARNING: DEAFENING PATRIOTIC VOLUME - TURN SPEAKERS TO 1% OR RISK EAR DAMAGE! 🚨");
